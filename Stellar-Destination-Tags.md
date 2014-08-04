@@ -37,7 +37,7 @@ curl -X POST https://live.stellar.org:9002 -d '
       "secret": "sMasterSeedHereXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
       "tx_json": {
         "TransactionType": "AccountSet",
-        "Account": "gDestAccountIDHereXXXXXXXXXXXXXXXX",
+        "Account": "gTargetAccountIDHereXXXXXXXXXXXXXX",
         "Flags": "65536"
       }
     }
