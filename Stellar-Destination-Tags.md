@@ -23,7 +23,7 @@ Exchanges can use these destination tags to give users a place to deposit their 
 A destination tag is stored as a `unit32` that contains a number ranging from `0` to `4294967294` (2^32-2). Note: `4294967295` does not work in the client.
 
 ## Requiring Destination Tags
-If someone sends stellar to an exchange deposit address without the destination address, the exchange wouldn't know who the deposit belongs to. By setting a flag, users won't be able to deposit without specifying a destination flag. To make dts required, submit an AccountSet transaction with a flag of `65536` (use `131072` to make it optional).
+If someone sends a payment to an exchange deposit address without the destination address, the exchange wouldn't know who the deposit belongs to. By setting a flag, users won't be able to deposit without specifying a destination flag. To make dts required, submit an AccountSet transaction with a flag of `65536` (use `131072` to make it optional).
 
 ```
 curl -X POST https://live.stellar.org:9002 -d '
@@ -42,7 +42,7 @@ curl -X POST https://live.stellar.org:9002 -d '
 }'
 ```
 
-If you query the account_info endpoint, the returned JSON will say that the flag is non-zero and something other than `65536` (often `131072`).
+If you query the [account_info](https://www.stellar.org/api/#api-account_info) endpoint, the returned JSON will say that the flag is non-zero and something other than `65536` (often `131072`).
 
 ## End user usage
 Users can send a payment with a destination tag in several ways.
