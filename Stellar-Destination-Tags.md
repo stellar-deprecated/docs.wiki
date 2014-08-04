@@ -22,13 +22,13 @@ Destination tags (abbreviated as dt) are used to distinguish what a specific pay
 
 Exchanges can use destination tags to create a unique deposit target for each user — namely, each user gets assigned their own destination tag. The user just includes that destination tag on all of their payments, which lets the exchange identify whose deposit it is.
 
-A destination tag is stored as a `unit32` that contains a number ranging from `0` to `4294967295` (2^32-1). Note: dt's greater than `4294967289` might be a bit buggy ([stellard issue #39](https://github.com/stellar/stellard/issues/39)).
+A destination tag is stored as a `unit32` that contains a number ranging from `0` to `4294967295` (2^32-1).
 
 ## Requiring Destination Tags
 
 An account can be configured to reject payments that are missing a destination tag. This safeguard prevents users from forgetting to add a destination tag to their payment. To make destination tags required, submit an AccountSet transaction with a flag of `65536` (use `131072` to make it optional).
 
-```
+```json
 curl -X POST https://live.stellar.org:9002 -d '
 {
   "method": "submit",
@@ -47,16 +47,38 @@ curl -X POST https://live.stellar.org:9002 -d '
 
 If you query the [account_info](https://www.stellar.org/api/#api-account_info) endpoint, the returned JSON should then indicate a non-zero value for the flags. It'll likely be something other than `65536` (often `131072`).
 
+## Sending a transaction with a destination tag
+
+To send a transaction using the dev api, add `DestinationTag` to the `tx_json` parameter in a payment.
+```json
+curl -X POST https://live.stellar.org:9002 -d '
+{
+  "method": "submit",
+  "params": [
+    {
+      "secret": "sMasterSeedHereXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "tx_json": {
+        "TransactionType": "Payment",
+        "Account": "gSourceAccountIDHereXXXXXXXXXXXXXX",
+        "Destination": "gDestAccountIDHereXXXXXXXXXXXXXXXX",
+        "Amount": "1000000",
+        "DestinationTag": "215923937"
+      }
+    }
+  ]
+}'
+```
+
 ## End user usage
 
 Users can send a payment with a destination tag in several ways.
 
 An address with a destination tag is a normal address appended with `&dt=` and then the tag.
 
-For example, an address with a destination tag of `15923937` would look like this:
+For example, an address with a destination tag of `215923937` would look like this:
 <!-- Ha .. using the C syntax highlighter makes it look nice :D -->
 ```c
-gHQWDV1qa55xQmGRUEdYhuYP14yJnDtGkS&dt=15923937
+gHQWDV1qa55xQmGRUEdYhuYP14yJnDtGkS&dt=215923937
 ```
 
 Clients may support sending to a federated address with destination tag such as `name*stellar.org&dt=15923937` but it is best to use just the address since some clients might not support it.
