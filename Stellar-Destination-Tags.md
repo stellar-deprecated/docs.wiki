@@ -23,7 +23,7 @@ Exchanges can use these destination tags to give users a place to deposit their 
 A destination tag is stored as a `unit32` that contains a number ranging from `0` to `4294967294` (2^32-2). Note: `4294967295` does not work in the client.
 
 ## Requiring Destination Tags
-If someone sends a payment to an exchange deposit address without the destination address, the exchange wouldn't know who the deposit belongs to. By setting a flag, users won't be able to deposit without specifying a destination flag. To make dts required, submit an AccountSet transaction with a flag of `65536` (use `131072` to make it optional).
+An account can be configured to reject payments that are missing a destination address. This can be useful for exchanges or merchants who use dts to track many deposits made to the same account. To make desination tags required, submit an AccountSet transaction with a flag of `65536` (use `131072` to make it optional).
 
 ```
 curl -X POST https://live.stellar.org:9002 -d '
