@@ -1,15 +1,15 @@
 Stellar Destination Tags
 ========================
-Destination tags are identifiers that can be attached to a transaction. This is useful for those (such as exchanges and merchants) that want to accept payments to a single account and identify what the payment was for.
+Destination tags are identifiers that can be attached to a transaction. This is useful for those (such as exchanges and merchants) that want to accept payments to a single account and identify what the payment is for.
 
-This guide describes the use cases for destination tags as well as the actual process of setting them.
+This guide describes the use cases for destination tags as well as the process of setting them.
 
 ## Bitcoin Addresses vs Stellar Accounts
-This sub-section is tailored for developers already familiar with Bitcoin.
+This sub-section is tailored for developers already familiar with Bitcoin and want to understand the motivation behind destination tags.
 
-In Bitcoin, addresses can have as little as 1 satoshi and an exchange could easily have thousands of Bitcoin addresses. One reason is that each user on the exchange has one (or more) deposit addresses. This is done so that the exchange backend will be able to figure out which deposit belongs to which user.
+In Bitcoin, addresses can have as little as 1 satoshi (0.000001 BTC) and an exchange can have thousands of Bitcoin addresses. One reason for this is that each user on the exchange can have multiple deposit addresses. This lets exchange backend determine which deposit belongs to which user.
 
-Stellar is designed fundamentally different and uses the concept of accounts. Accounts are requires to have a minimum balance to keep bloat down (50 STR at the time this page was written). The minimum balance is meant to prevent spam and ledger bloat.
+Stellar is designed differently and uses the concept of accounts. Accounts are required to have a minimum balance to keep bloat down (50 STR as of 8/3/2014). The minimum balance helps prevent spam and ledger bloat.
 
 If an exchange created new Stellar accounts for each user to deposit to, they would end up having to keep a 50 STR minimum balance for each account. Although the Stellar system allows for accounts to be deleted and funds transferred to another account, this would be a cumbersome way to get around the minimum balance mechanism.
 
@@ -18,12 +18,12 @@ Luckily, the Stellar system has a feature that makes things a lot easier: **dest
 ## Destination Tags
 Destination tags (abbreviated as dt) are used to distinguish what a specific payment was intended for.
 
-Exchanges can use these destination tags to give users a place to deposit their funds into by creating a unique destination tag for each user. A user can simply send a payment to that address and the destination tag will be recorded in the ledger. This way, the exchange can identify whom the deposit is intended for.
+Exchanges can use these destination tags to give users a place to deposit their funds into by creating a unique destination tag for each user. A user can send a payment to that address and the destination tag will be recorded in the ledger. The exchange can then easily identify whom the deposit is intended for.
 
-A destination tag is stored as a `unit32` meaning that it can contain a number ranging from `0` to `4294967294` (2^32-2). Note: `4294967295` does not work in the client.
+A destination tag is stored as a `unit32` that contains a number ranging from `0` to `4294967294` (2^32-2). Note: `4294967295` does not work in the client.
 
 ## Requiring Destination Tags
-If a sends to the deposit address without the destination address, the exchange easily wouldn't know who the deposit belongs to. By setting a flag, users won't be able to deposit without specifying a destination flag. To make require tags, submit an AccountSet transaction with a flag of `65536` (use `131072` to make it optional).
+If someone sends stellar to an exchange deposit address without the destination address, the exchange wouldn't know who the deposit belongs to. By setting a flag, users won't be able to deposit without specifying a destination flag. To make dts required, submit an AccountSet transaction with a flag of `65536` (use `131072` to make it optional).
 
 ```
 curl -X POST https://live.stellar.org:9002 -d '
@@ -42,7 +42,7 @@ curl -X POST https://live.stellar.org:9002 -d '
 }'
 ```
 
-If you check use account_info to check the flags, it will say that the flag is non-zero and something other than `65536` (often `131072`).
+If you query the account_info endpoint, the returned JSON will say that the flag is non-zero and something other than `65536` (often `131072`).
 
 ## End user usage
 Users can send a payment with a destination tag in several ways.
