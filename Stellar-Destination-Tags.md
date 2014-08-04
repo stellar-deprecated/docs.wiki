@@ -18,7 +18,7 @@ Destination tags (abbreviated as dt) are used to distinguish what a specific pay
 
 Exchanges can use these destination tags to give users a place to deposit their funds into by creating a unique destination tag for each user. A user can simply send a payment to that address and the destination tag will be recorded in the ledger. This way, the exchange can identify whom the deposit is intended for.
 
-A destination tag is stored as a `unit32` meaning that it can contain a number ranging from `0` to `4294967295` (2^32-1).
+A destination tag is stored as a `unit32` meaning that it can contain a number ranging from `0` to `4294967294` (2^32-2). Note: `4294967295` does not work in the client.
 
 ## Requiring Destination Tags
 If a sends to the deposit address without the destination address, the exchange easily wouldn't know who the deposit belongs to. By setting a flag, users won't be able to deposit without specifying a destination flag. To make require tags, submit an AccountSet transaction with a flag of `65536` (use `131072` to make it optional).
