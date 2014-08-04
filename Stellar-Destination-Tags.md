@@ -2,12 +2,12 @@ Stellar Destination Tags
 ========================
 Destination tags are identifiers that can be attached to a transaction. This is useful for those (such as exchanges and merchants) that want to accept payments to a single account and identify what the payment is for.
 
-This guide describes the use cases for destination tags as well as the process of setting them.
+This guide describes the use cases for destination tags as well as the process of using them.
 
 ## Bitcoin Addresses vs Stellar Accounts
 This sub-section is tailored for developers already familiar with Bitcoin and want to understand the motivation behind destination tags.
 
-In Bitcoin, addresses can have as little as 1 satoshi (0.000001 BTC) and an exchange can have thousands of Bitcoin addresses. One reason for this is that each user on the exchange can have multiple deposit addresses. This lets exchange backend determine which deposit belongs to which user.
+In Bitcoin, addresses can have as little as 1 satoshi (0.00000001 BTC) and an exchange can have thousands of Bitcoin addresses. One reason for this is that each user on the exchange can have multiple deposit addresses. This lets exchange backend determine which deposit belongs to which user.
 
 Stellar is designed differently and uses the concept of accounts. Accounts are required to have a minimum balance to keep bloat down (50 STR as of 8/3/2014). The minimum balance helps prevent spam and ledger bloat.
 
