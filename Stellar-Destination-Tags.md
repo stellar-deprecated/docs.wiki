@@ -7,11 +7,11 @@ This guide describes the use cases for destination tags as well as the process o
 ## Bitcoin Addresses vs Stellar Accounts
 This sub-section is tailored for developers already familiar with Bitcoin and want to understand the motivation behind destination tags.
 
-In Bitcoin, addresses can have as little as 1 satoshi (0.00000001 BTC) and an exchange can have thousands of Bitcoin addresses. One reason for this is that each user on the exchange can have multiple deposit addresses. This lets exchange backend determine which deposit belongs to which user.
+In Bitcoin, addresses have no minimum balance and an anyone can generate thousands of Bitcoin addresses. An example where this is useful is that an exchange could create a new Bitcoin address for each user and credit deposits to an address to the user associated with it (**This sentence is weird, please fix**).
 
-Stellar is designed differently and uses the concept of accounts. Accounts are required to have a minimum balance to keep bloat down (50 STR as of 8/3/2014). The minimum balance helps prevent spam and ledger bloat.
+Stellar is designed differently and uses the concept of accounts. Accounts are required to have a minimum balance to keep bloat down (50 STR as of August 2014). The minimum balance helps prevent spam and ledger bloat.
 
-If an exchange created new Stellar accounts for each user to deposit to, they would end up having to keep a 50 STR minimum balance for each account. Although the Stellar system allows for accounts to be deleted and funds transferred to another account, this would be a cumbersome way to get around the minimum balance mechanism.
+If an exchange creates new Stellar accounts for each user to deposit to, they would have to keep a 50 STR minimum balance in each account. Although the Stellar system allows for accounts to be deleted and funds transferred to another account, this would be a cumbersome way to get around the minimum balance mechanism.
 
 Luckily, the Stellar system has a feature that makes things a lot easier: **destination tags**.
 
