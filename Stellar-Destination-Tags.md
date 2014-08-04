@@ -1,6 +1,6 @@
 Stellar Destination Tags
 ========================
-Destination tags are identifiers that can be attached to a transaction. This is useful for those (such as exchanges and merchants) that want to accept payments to a single account and identify what the payment is for.
+Destination tags are identifiers that can be attached to a transaction. This is useful for those that want to accept payments to a single account and identify what the payment is for (such as exchanges and merchants).
 
 This guide describes the use cases for destination tags as well as the process of using them.
 
