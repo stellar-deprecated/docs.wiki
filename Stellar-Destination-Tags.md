@@ -81,6 +81,6 @@ For example, an address with a destination tag of `215923937` would look like th
 gHQWDV1qa55xQmGRUEdYhuYP14yJnDtGkS?dt=215923937
 ```
 
-Clients may support sending to a federated address with destination tag such as `name@stellar.org?dt=15923937` but it is best to use just the address since some clients might not support it. For instance, the Stellar reference client provides a separate text box for the destination tag when the user enters a federated address.
+Clients may support sending to a federated address with destination tag such as `name@stellar.org?dt=215923937` but it is best to use just the address since some clients might not support it. For instance, the Stellar reference client provides a separate text box for the destination tag when the user enters a federated address.
 
 Some clients will also show a prompt to enter a destination tag if the recipient has enabled requiring of destination tags.
