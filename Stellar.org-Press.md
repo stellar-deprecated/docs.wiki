@@ -14,6 +14,8 @@ If you want to find out what other folks are saying about Stellar.org and the St
 ## Jed McCaleb Press
 * [Can Stellar disrupt the Stokvel?](http://mbewumovement.com/2015/05/18/can-stellar-disrupt-the-stokvel-mbewu-meets-the-ceo-to-find-out/)
 * [Jed McCaleb Talks Stellar's New Protocol for Consensus](http://www.coindesk.com/stellar-founder-jed-mccaleb-new-protocol/)
+* [Jed McCaleb on Why MIRI Matters
+ ](https://intelligence.org/2015/12/15/jed-mccaleb-on-why-miri-matters/)
 
 ## Joyce Kim Press
 * [Millions of transactions for 20 cents](https://vimeo.com/143660657)
