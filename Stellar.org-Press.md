@@ -7,6 +7,8 @@ If you want to find out what other folks are saying about Stellar.org and the St
 * [Stellar: creating public infrastructure for money](https://www.ffwd.org/stellar-creating-public-infrastructure-for-money/)
 
 ## Tech Press
+* [Stellar's Jed McCaleb: What's New on the Upgraded Stellar Network
+](https://bitcoinmagazine.com/articles/stellar-s-jed-mccaleb-what-s-new-on-the-upgraded-stellar-network-1452109082)
 * [New Digital Currency Aims to Unite Every Money System on Earth](http://www.wired.com/2014/08/new-digital-currency-aims-to-unite-every-money-system-on-earth/)
 * [A New Competitor for Bitcoin Aims to Be Faster and Safer
 ](http://www.technologyreview.com/news/536641/a-new-competitor-for-bitcoin-aims-to-be-faster-and-safer/)
@@ -16,6 +18,7 @@ If you want to find out what other folks are saying about Stellar.org and the St
 * [Jed McCaleb Talks Stellar's New Protocol for Consensus](http://www.coindesk.com/stellar-founder-jed-mccaleb-new-protocol/)
 * [Jed McCaleb on Why MIRI Matters
  ](https://intelligence.org/2015/12/15/jed-mccaleb-on-why-miri-matters/)
+* [Jed McCaleb on Entrepreneurship](https://ideamensch.com/jed-mccaleb/)
 
 ## Joyce Kim Press
 * [Millions of transactions for 20 cents](https://vimeo.com/143660657)
