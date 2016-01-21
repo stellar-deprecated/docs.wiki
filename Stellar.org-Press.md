@@ -23,4 +23,4 @@ If you want to find out what other folks are saying about Stellar.org and the St
 ## Joyce Kim Press
 * [Millions of transactions for 20 cents](https://vimeo.com/143660657)
 * [The woman changing how money moves around the world](http://www.fastcompany.com/3041790/strong-female-lead/the-woman-changing-how-money-moves-around-the-world)
-* [ZapChain Interview with Joyce Kim, Executive Director of the Stellar Foundation](https://www.youtube.com/watch?v=CLwR0mZc8OI)
+* [Stellar at Google.org Demo Day](https://www.youtube.com/watch?v=8f98nmidUi8)
